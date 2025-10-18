@@ -1,0 +1,200 @@
+/* ==============================
+   STYLE.CSS - Portal Berita Mahmal
+   ============================== */
+
+/* Reset ringan agar tampilan konsisten */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ----------------------------------
+   1. BODY & GLOBAL STYLE
+---------------------------------- */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #E9FCD9, #C1F0C1);
+  color: #0F3D3E;
+  transition: background 0.5s, color 0.5s;
+}
+
+/* Hilangkan margin default container */
+.container {
+  margin-top: 80px;
+}
+
+/* ----------------------------------
+   2. NAVBAR
+---------------------------------- */
+.navbar {
+  background: linear-gradient(135deg, #198754, #0F3D3E);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: #E8FFE8 !important;
+  letter-spacing: 0.5px;
+}
+
+.nav-link {
+  color: #DFFFE0 !important;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #A9F1A9 !important;
+  text-decoration: underline;
+}
+
+/* Search bar */
+#search {
+  border-radius: 20px;
+  border: 1px solid #A9F1A9;
+  padding-left: 12px;
+}
+
+/* Tombol dark mode */
+#toggleMode {
+  border-color: #A9F1A9;
+  color: #E8FFE8;
+  transition: 0.3s;
+}
+
+#toggleMode:hover {
+  background-color: #A9F1A9;
+  color: #0F3D3E;
+}
+
+/* ----------------------------------
+   3. CARD BERITA
+---------------------------------- */
+.card {
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 128, 64, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #fff;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 128, 64, 0.2);
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Tombol "Selengkapnya" */
+.btn-custom {
+  background: linear-gradient(135deg, #00C48C, #198754);
+  color: #fff;
+  border: none;
+  transition: 0.3s;
+  font-weight: 500;
+  border-radius: 25px;
+}
+
+.btn-custom:hover {
+  background: linear-gradient(135deg, #00E89E, #1E9C68);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ----------------------------------
+   4. FOOTER
+---------------------------------- */
+footer {
+  background: linear-gradient(135deg, #0F3D3E, #198754);
+  color: #E8FFE8;
+  padding: 20px 0;
+  margin-top: 60px;
+  text-align: center;
+  letter-spacing: 0.5px;
+  font-size: 0.95rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ----------------------------------
+   5. DARK MODE (Sinkron dengan JS)
+---------------------------------- */
+body.bg-dark {
+  background: #121212 !important;
+  color: #ffffff !important;
+}
+
+body.bg-dark .navbar {
+  background: linear-gradient(135deg, #0F3D3E, #063a2a);
+}
+
+body.bg-dark .card {
+  background-color: #1f1f1f !important;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 255, 128, 0.1);
+}
+
+body.bg-dark footer {
+  background: linear-gradient(135deg, #063a2a, #0F3D3E);
+  color: #c7ffd5;
+}
+
+/* ----------------------------------
+   6. RESPONSIVE
+---------------------------------- */
+@media (max-width: 992px) {
+  #search {
+    width: 100% !important;
+    margin-bottom: 10px;
+  }
+
+  #toggleMode {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .card-img-top {
+    height: 150px;
+  }
+
+  .card-body h5 {
+    font-size: 1rem;
+  }
+
+  .card-body p {
+    font-size: 0.9rem;
+  }
+}
+
+/* ----------------------------------
+   7. ANIMASI MASUK (Tambahan opsional)
+---------------------------------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.5s ease-in-out;
+}
